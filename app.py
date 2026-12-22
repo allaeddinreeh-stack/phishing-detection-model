@@ -24,6 +24,8 @@ features = {
 names = ["ip_address", "long_url", "shortener", "at_symbol", "prefix_suffix", "many_subdomains",
            "no_https", "new_domain", "external_form", "redirect", "iframe", "sensitive_words"]
 
+random.seed(42)
+
 def generateData():
     rows = []
     for i in range(1000):
@@ -53,6 +55,7 @@ def generateData():
         rows.append(row)
     return pd.DataFrame(rows, columns=names+["phishing"])
 
+
 def main():
     df = generateData()
     # index=False (dont write row names)
@@ -64,6 +67,16 @@ def main():
     print("Legitimate websites:", len(df[df["phishing"] == 0]))
     print("Phishing websites:", len(df[df["phishing"] == 1]))
     print("\n0 = Legitimate website, 1 = Phishing website\n")
+
+    X = df.drop("phishing", axis=1) # features
+    y = df["phishing"] # whether the site is legit or not
+
+    # 80% to train the model; 20% to test the results
+    # stratify=y allows both 80 and 20 sets to have a 
+    ##           similar make up of fake and real sites 
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
+
+
 
 if __name__ == "__main__":
     main()
