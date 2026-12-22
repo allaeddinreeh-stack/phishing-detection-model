@@ -6,6 +6,39 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
 
+# feature_name: [chance_of_appearing, weight]
 features = {
-    "ip_address": 
+    "ip_address": [6, 2],
+    "long_url": [22, 1],
+    "shortner": [9, 1.2],
+    "at_symbol": [4, 2],
+    "prefix_suffix": [20, 1.1],
+    "many_subdomains": [25, 0.9],
+    "no_https": [18, 1.3],
+    "new_domain": [22, 1.3],
+    "external_form": [8, 1.4],
+    "redirect": [8, 0.8],
+    "iframe": [5, 1],
+    "sensitive_words": [15, 1]
 }
+
+
+def generateData():
+    rows = []
+    for i in range(1000):
+        row = []
+        score = 0
+
+        for chance, weight in features:
+            choice = random.random()*100 # 0 to 100
+            # if random choice is in the top 'chance' out of 100
+            # so if chance is 6, if choice is 94 or more, then true
+            if (choice >= 100-chance):
+                row.append(1)
+                score += weight
+            else:
+                row.append(0)
+
+        score += random.uniform(-2, 2) # add extra noise
+        if (score >= 3):
+            row.append(1)
