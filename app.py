@@ -68,11 +68,17 @@ def test_model(name, model, X_train, X_test, y_train, y_test):
     accuracy = accuracy_score(y_test, guesses, zero_division=0)
     precision = precision_score(y_test, guesses, zero_division=0)
     recall = recall_score(y_test, guesses, zero_division=0)
+    f1 = f1_score(y_test, guesses, zero_division=0)
+    # accuracy: how accurate are the guesses
+    # precision: how accurate it is when suspecting phishing
+    # recall: out of all phishing sites how many were guessed correctly
+    # f1 score: mix of both precision and recall
 
     print(name)
     print("Accuracy:", round(accuracy, 3))
     print("Precision:", round(precision, 3))
     print("Recall:", round(recall, 3))
+    print("F1-score:", round(f1, 3))
     print("Confusion matrix:")
     print(matrix)
 
