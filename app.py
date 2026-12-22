@@ -69,23 +69,32 @@ def test_model(name, model, X_train, X_test, y_train, y_test):
     precision = precision_score(y_test, guesses, zero_division=0)
     recall = recall_score(y_test, guesses, zero_division=0)
     f1 = f1_score(y_test, guesses, zero_division=0)
-    # accuracy: how accurate are the guesses
-    # precision: how accurate it is when suspecting phishing
-    # recall: out of all phishing sites how many were guessed correctly
-    # f1 score: mix of both precision and recall
 
     # get percentage (fraction 0 to 1) 
     ##  of false positives and false negatives
-    false_positive_rate = fp / (fp + tn)
-    false_negative_rate = fn / (fn + tp)
+    fp_rate = fp / (fp + tn)
+    fn_rate = fn / (fn + tp)
 
+    print_model(name, accuracy, precision, recall, f1, fp_rate, fn_rate, matrix)
+
+    
+
+def print_df(df):
+    print("\nPhishing website detection")
+    print("------------------------------")
+    print("Dataset records:", len(df))
+    print("Legitimate websites:", len(df[df["phishing"] == 0]))
+    print("Phishing websites:", len(df[df["phishing"] == 1]))
+    print("\n0 = Legitimate website, 1 = Phishing website\n")
+
+def print_model(name, accuracy, precision, recall, f1, fp_rate, fn_rate, matrix):
     print(name)
     print("Accuracy:", round(accuracy, 3))
     print("Precision:", round(precision, 3))
     print("Recall:", round(recall, 3))
     print("F1-score:", round(f1, 3))
-    print("False positive rate:", round(false_positive_rate, 3))
-    print("False negative rate:", round(false_negative_rate, 3))
+    print("False positive rate:", round(fp_rate, 3))
+    print("False negative rate:", round(fn_rate, 3))
     print("Confusion matrix:")
     print(matrix)
 
@@ -94,12 +103,7 @@ def main():
     # index=False (dont write row names)
     df.to_csv("phishing_sample.csv", index=False)
 
-    print("\nPhishing website detection")
-    print("------------------------------")
-    print("Dataset records:", len(df))
-    print("Legitimate websites:", len(df[df["phishing"] == 0]))
-    print("Phishing websites:", len(df[df["phishing"] == 1]))
-    print("\n0 = Legitimate website, 1 = Phishing website\n")
+    print_df(df)
 
     X = df.drop("phishing", axis=1) # features
     y = df["phishing"] # whether the site is legit or not
