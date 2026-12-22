@@ -21,7 +21,8 @@ features = {
     "iframe": [5, 1],
     "sensitive_words": [15, 1]
 }
-
+names = ["ip_address", "long_url", "shortener", "at_symbol", "prefix_suffix", "many_subdomains",
+           "no_https", "new_domain", "external_form", "redirect", "iframe", "sensitive_words"]
 
 def generateData():
     rows = []
@@ -39,6 +40,15 @@ def generateData():
             else:
                 row.append(0)
 
-        score += random.uniform(-2, 2) # add extra noise
-        if (score >= 3):
+        score += random.uniform(-1.8, 1.8) # add extra noise
+
+        # if score >= 2.9: website is phishing
+        # else: website is legit
+        if (score >= 2.9):
             row.append(1)
+        else: 
+            row.append(0)
+
+        rows.append(row)
+    return pd.DataFrame(rows, columns=names+["phishing"])
+
