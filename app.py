@@ -30,7 +30,8 @@ def generateData():
         row = []
         score = 0
 
-        for chance, weight in features:
+        for name in features:
+            chance, weight = features[name]
             choice = random.random()*100 # 0 to 100
             # if random choice is in the top 'chance' out of 100
             # so if chance is 6, if choice is 94 or more, then true
@@ -52,3 +53,17 @@ def generateData():
         rows.append(row)
     return pd.DataFrame(rows, columns=names+["phishing"])
 
+def main():
+    df = generateData()
+    # index=False (dont write row names)
+    df.to_csv("phishing_sample.csv", index=False)
+
+    print("\nPhishing website detection")
+    print("------------------------------")
+    print("Dataset records:", len(df))
+    print("Legitimate websites:", len(df[df["phishing"] == 0]))
+    print("Phishing websites:", len(df[df["phishing"] == 1]))
+    print("\n0 = Legitimate website, 1 = Phishing website\n")
+
+if __name__ == "__main__":
+    main()
