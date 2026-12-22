@@ -65,14 +65,14 @@ def test_model(name, model, X_train, X_test, y_train, y_test):
     # fn: fake sites guessed incorrectly (false negative)
     # tp: fake sites guessed correctly
 
-    accuracy = accuracy_score(y_test, guesses)
-    precision = precision_score(y_test, guesses)
-    recall = recall_score(y_test, guesses)
+    accuracy = accuracy_score(y_test, guesses, zero_division=0)
+    precision = precision_score(y_test, guesses, zero_division=0)
+    recall = recall_score(y_test, guesses, zero_division=0)
 
     print(name)
-    print("Accuracy:", accuracy)
-    print("Precision:", precision)
-    print("Recall:", recall)
+    print("Accuracy:", round(accuracy, 3))
+    print("Precision:", round(precision, 3))
+    print("Recall:", round(recall, 3))
     print("Confusion matrix:")
     print(matrix)
 
