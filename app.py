@@ -120,4 +120,9 @@ def main():
     test_model("Random Forest", random_forest, X_train, X_test, y_train, y_test)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("Process Terminated (Ctrl+C)")
+        exit(0)
+    
