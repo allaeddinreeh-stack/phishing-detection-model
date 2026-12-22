@@ -65,7 +65,7 @@ def test_model(name, model, X_train, X_test, y_train, y_test):
     # fn: fake sites guessed incorrectly (false negative)
     # tp: fake sites guessed correctly
 
-    accuracy = accuracy_score(y_test, guesses, zero_division=0)
+    accuracy = accuracy_score(y_test, guesses)
     precision = precision_score(y_test, guesses, zero_division=0)
     recall = recall_score(y_test, guesses, zero_division=0)
     f1 = f1_score(y_test, guesses, zero_division=0)
@@ -74,11 +74,18 @@ def test_model(name, model, X_train, X_test, y_train, y_test):
     # recall: out of all phishing sites how many were guessed correctly
     # f1 score: mix of both precision and recall
 
+    # get percentage (fraction 0 to 1) 
+    ##  of false positives and false negatives
+    false_positive_rate = fp / (fp + tn)
+    false_negative_rate = fn / (fn + tp)
+
     print(name)
     print("Accuracy:", round(accuracy, 3))
     print("Precision:", round(precision, 3))
     print("Recall:", round(recall, 3))
     print("F1-score:", round(f1, 3))
+    print("False positive rate:", round(false_positive_rate, 3))
+    print("False negative rate:", round(false_negative_rate, 3))
     print("Confusion matrix:")
     print(matrix)
 
