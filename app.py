@@ -55,6 +55,26 @@ def generateData():
         rows.append(row)
     return pd.DataFrame(rows, columns=names+["phishing"])
 
+def test_model(name, model, X_train, X_test, y_train, y_test):
+    model.fit(X_train, y_train)
+    guesses = model.predict(X_test)
+    matrix = confusion_matrix(y_test, guesses)
+    tn, fp, fn, tp = matrix.ravel()
+    # tn: legit sites guessed correctly
+    # fp: legit sites guessed incorrectly (false positive)
+    # fn: fake sites guessed incorrectly (false negative)
+    # tp: fake sites guessed correctly
+
+    accuracy = accuracy_score(y_test, guesses)
+    precision = precision_score(y_test, guesses)
+    recall = recall_score(y_test, guesses)
+
+    print(name)
+    print("Accuracy:", accuracy)
+    print("Precision:", precision)
+    print("Recall:", recall)
+    print("Confusion matrix:")
+    print(matrix)
 
 def main():
     df = generateData()
@@ -75,7 +95,7 @@ def main():
     # stratify=y allows both 80 and 20 sets to have a 
     ##           similar make up of fake and real sites 
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
-
+    
 
 
 if __name__ == "__main__":
